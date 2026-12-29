@@ -6,6 +6,7 @@ module tuner_top (
     output wire [9:0] period,
     output wire [1:0] note, //0=C, 1=G, 2=D, 3=a
     output wire [9:0] target,
+    output wire [9:0] total,
     output wire flat,
     output wire sharp,
     output wire done
@@ -21,11 +22,11 @@ module tuner_top (
     wire [10:0] later = i + slide;
 
     autocorrelation detector (
-        .clk(clk), .rst(rst), .start(start), .a(audio[i]), .b(audio[later]), .i(i), .slide(slide), .period(period), .done(done)
+        .clk(clk), .rst(rst), .start(start), .a(audio[i]), .b(audio[later]), .i(i), .slide(slide), .period(period), .total(total), .done(done)
     );
 
     note_detector namer (
-        .period(period), .note(note), .target(target), .flat(flat), .sharp(sharp)
+        .period(period), .total(total), .note(note), .target(target), .flat(flat), .sharp(sharp)
     );
 
     always @(posedge clk) begin

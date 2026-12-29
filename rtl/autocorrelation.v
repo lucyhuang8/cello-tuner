@@ -7,7 +7,8 @@ module autocorrelation (
     output wire [9:0] i,
     output reg [9:0] slide,
     output reg [9:0] period, // answer
-    output reg done
+    output reg done,
+    output reg [9:0] total
 );
 
     localparam IDLE = 0, SCORE = 1, WALK = 2, DOWNHILL = 3;
@@ -21,6 +22,11 @@ module autocorrelation (
     reg [25:0] worst;
     wire [25:0] limit = worst / 4;
 
+    reg second;
+    wire [1:0] cycles = (slide > 400) ? 1 : // G and C, period 490 and 734 respectively, fit only 1 time into 800 (slide max)
+                        (slide > 267) ? 2 : // D, period 327 fits 2 times into 800 (slide max)
+                                        3; // A, period 218 fits 3 times into 800 (slide max)
+
     slide_score scorer (
         .clk(clk), .rst(rst), .start(go), .a(a), .b(b), .i(i), .score(score), .done(score_done)
     );
@@ -33,6 +39,8 @@ module autocorrelation (
             period <= 0;
             worst <= 0;
             done <= 0;
+            second <= 0;
+            total <= 0;
         end else begin
             go <= 0;
             done <= 0;
@@ -40,6 +48,7 @@ module autocorrelation (
                 IDLE: if (start) begin
                     slide <= 150;
                     worst <= 0;
+                    second <= 0;
                     go <= 1;
                     state <= SCORE;
                 end
@@ -67,8 +76,12 @@ module autocorrelation (
                 DOWNHILL: begin
                     if (slide < 800 && scores[slide + 1] < scores[slide])
                         slide <= slide + 1;
-                    else begin
+                    else if (!second) begin
                         period <= slide;
+                        slide <= slide * cycles - 4;
+                        second <= 1;
+                    end else begin
+                        total <= slide;
                         done <= 1;
                         state <= IDLE;
                     end

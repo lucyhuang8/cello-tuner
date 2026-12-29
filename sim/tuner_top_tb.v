@@ -7,13 +7,14 @@ module tuner_top_tb;
     wire [9:0] period;
     wire [1:0] note;
     wire [9:0] target;
+    wire [9:0] total;
     wire flat, sharp, done;
     integer n;
 
     reg signed [15:0] audio [0:47999];
 
     tuner_top dut (
-        .clk(clk), .rst(rst), .sample_valid(sample_valid), .sample(sample), .period(period), .note(note), .target(target), .flat(flat), .sharp(sharp), .done(done)
+        .clk(clk), .rst(rst), .sample_valid(sample_valid), .sample(sample), .period(period), .note(note), .target(target), .total(total), .flat(flat), .sharp(sharp), .done(done)
     );
 
     always #5 clk = ~clk;
@@ -28,7 +29,7 @@ module tuner_top_tb;
             end
             sample_valid = 0;
             while (!done) @(negedge clk);
-            $display("%0s: period %0d, note %0d, flat %b, sharp %b", file, period, note, flat, sharp);
+            $display("%0s: period %0d, total %0d, note %0d, flat %b, sharp %b", file, period, total, note, flat, sharp);
         end
     endtask
 
