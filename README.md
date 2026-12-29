@@ -1,9 +1,7 @@
 # cello-tuner
-Not all cellists have perfect pitch, and even the ones who do, could enjoy spicing up their tuning routine! This tuner is designed for cellists of all ages and levels! 
+Not all cellists have perfect pitch, and even the ones who do might enjoy spicing up their tuning routine! This tuner is designed for cellists of all ages and levels. Instead of a needle as commonly seen in traditional tuners, it shows the correct note's wave in the background, with your own wave on top. Tune the string following the directions (loosen/tighten) until the two line up. 
 
 As a cellist myself, I wanted to build a tuner that makes tuning fun and visual. Continuously, as an electrical engineer, I work with waves all the time. Thus, I built this tuner to bring these two elements together: a digital logic design with Verilog that listens to a note and displays the correct corresponding wave.
-
-Instead of a needle as commonly seen in traditional tuners, it shows the correct note's wave in the background, with your own wave on top. Tune the string following the directions (loosen/tighten) until the two line up. 
 
 # how it works
 Each musical note is a wave that repeats. If you know how many audio samples go by before it repeats, you can determine the pitch:
