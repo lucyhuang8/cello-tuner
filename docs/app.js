@@ -14,6 +14,10 @@ const pen = canvas.getContext("2d");
 pen.scale(2,2);
 
 const shape = new Float32Array(100);
+const goal = new Float32Array(100);
+let goalStretch = 1;
+let nowStretch = 1;
+let waveColor = "#FF3131";
 
 function saveShape(period, loudest){
     let start = 50;
@@ -27,7 +31,7 @@ function saveShape(period, loudest){
         for (let n=middle-reach; n<=middle+reach; n++){
             sum+=sound[n];
         }
-        shape[i] = sum / (2*reach+1) / loudest;
+        goal[i] = sum / (2*reach+1) / loudest;
     }
 }
 
@@ -53,16 +57,30 @@ function drawWave(stretch, color, thickness){
 
 function draw(cents){
     const limited = Math.max(-60, Math.min(60, cents));
-    const stretch = 1 - limited * 0.01;
-    pen.clearRect(0,0,1000,280);
+    goalStretch = 1 - limited * 0.01;
+    waveColor = cents === 0 ? "#39FF14" : "#FF3131";
+    message.style.color = waveColor;
+    // pen.clearRect(0,0,1000,280);
 
-    const color = cents === 0 ? "#39FF14" : "#FF3131";
-    drawWave(1, "white", 6);
-    drawWave(stretch, color, 3);
-    message.style.color = color
+    // const color = cents === 0 ? "#39FF14" : "#FF3131";
+    // drawWave(1, "white", 6);
+    // drawWave(stretch, color, 3);
+    // message.style.color = color
 
     // drawWave(1, "white", 10);
     // drawWave(stretch, cents===0 ? "#39FF14" : "#FF3131", 3);
+}
+
+function animate(){
+    for (let i=0; i<100; i++){
+        shape[i] += (goal[i] - shape[i]) * 0.05;
+    }
+    nowStretch += (goalStretch - nowStretch) * 0.05;
+
+    pen.clearRect(0,0,1000,280);
+    drawWave(1, "white", 6);
+    drawWave(nowStretch, waveColor, 3);
+    requestAnimationFrame(animate);
 }
 
 const sound = new Float32Array(2048);
@@ -80,6 +98,7 @@ async function start(){
         tuner = await createTuner();
         tuner._tuner_reset();
         setInterval(listen,100);
+        animate();
 }
 
 function listen(){
