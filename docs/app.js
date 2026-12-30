@@ -33,6 +33,10 @@ function saveShape(period, loudest){
         }
         goal[i] = sum / (2*reach+1) / loudest;
     }
+    const gap = goal[99] - goal[0];
+    for (let i=0; i<100; i++){
+        goal[i] -= gap * i / 99;
+    }
 }
 
 function drawWave(stretch, color, thickness){
