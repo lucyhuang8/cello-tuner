@@ -3,18 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cello Tuner</title>
+    <title>In Phase | Cello Tuner</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Cello Tuner</h1>
+    <main>
+    <h1>IN PHASE</h1>
+    <p class ="slogan">a cello tuner you can see</p>
     <button id="start">Start</button>
-    <h2 id="note">-</h2>
-    <p id="message">Press start then play any open string</p>
 
-    <canvas id="waves" width="640" height="200"></canvas>
+    <section class="screen">
+        <p>Note Detected: <strong id="note">-</strong></p>
+        <canvas id="waves" width ="2000" height="560"></canvas>
+        <p id="message">Press start, then play any open string.</p>
+    </section>
+
+    <!-- <h2 id="note">-</h2>
+    <p id="message">Press start then play any open string</p> -->
+
     <p><small>Width difference is exaggerated for visualization and easy tuning purposes</small></p>
+    </main>
+
+    <footer>
+        <a href="https://forms.gle/SjRmAjAZHgZdnWpaA">Feedback</a>
+        <a href="https://lucyhuang8.github.io/">Lucy Huang</a>
+    </footer>
 
     <script src="tuner.js"></script>
     <script src="app.js"></script>
+    
 </body>
 </html>
