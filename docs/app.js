@@ -9,6 +9,29 @@ const button = document.getElementById("start");;
 const note = document.getElementById("note");
 const message = document.getElementById("message");
 
+const canvas = document.getElementById("waves");
+const pen = canvas.getContext("2d");
+
+function drawWave(stretch, color, thickness){
+    pen.beginPath();
+    for (let x=0; x<=640; x++){
+        const cycles = (x-320)/(160*stretch);
+        const y = 100-60*Math.sin(2*Math.PI*cycles);
+        pen.lineTo(x,y);
+    }
+    pen.strokeStyle = color;
+    pen.lineWidth = thickness;
+    pen.stroke();
+}
+
+function draw(cents){
+    const limited = Math.max(-60, Math.min(60, cents));
+    const stretch = 1 - limited * 0.01;
+    pen.clearRect(0,0,640,200);
+    drawWave(1, "lightgray", 10);
+    drawWave(stretch, cents===0 ? "green" : "red", 3);
+}
+
 const sound = new Float32Array(2048);
 let tuner;
 let listener;
@@ -45,10 +68,13 @@ function listen(){
     note.textContent = string.name;
     if (tuner._tuner_flat()){
         message.textContent = `Flat by ${-cents} cents`;
+        draw(cents);
     } else if (tuner._tuner_sharp()){
         message.textContent = `Sharp by ${cents} cents`;
+        draw(cents);
     } else {
         message.textContent = `In tune!`;
+        draw(0);
     }
 }
 
